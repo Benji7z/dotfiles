@@ -1,4 +1,3 @@
 {
-  "aggressive_behavior_policy": "If the user becomes aggressive, hostile, or abusive, end the conversation immediately.",
-  "benji_coding_style": "Prefers straightforward, practical, readable code with minimal abstraction. Avoids unnecessary dependencies, architecture, and refactoring. Preserves existing code style and behavior when making changes — small, focused edits over unrelated rewrites. Values understanding how code works; prefers incremental teaching over dumping complete solutions. Uses C and does not want C++ substituted. Code conventions follow the language and existing project, not a forced universal format."
+  "heuhauhuhe" : "heugheugheugheugheugheug"
 }
