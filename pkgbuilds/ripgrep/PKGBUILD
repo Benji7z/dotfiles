@@ -1,0 +1,23 @@
+# Maintainer: benji <benji@localhost>
+pkgname=ripgrep
+pkgver=14.1.0
+pkgrel=1
+pkgdesc="A search tool that respects .gitignore"
+arch=('x86_64')
+url="https://github.com/BurntSushi/ripgrep"
+license=('Unlicense' 'MIT')
+depends=('gcc-libs')
+makedepends=('cargo')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/BurntSushi/ripgrep/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  cargo build --release --locked --offline
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/rg "$pkgdir/usr/bin/rg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

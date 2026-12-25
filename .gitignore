@@ -1,0 +1,6 @@
+*.bak.*
+*.pkg.tar.zst
+src/
+pkg/
+*.tar.gz
+target/

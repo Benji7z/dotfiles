@@ -1,0 +1,23 @@
+# Maintainer: benji <benji@localhost>
+pkgname=bat
+pkgver=0.25.0
+pkgrel=1
+pkgdesc="A cat(1) clone with wings"
+arch=('x86_64')
+url="https://github.com/sharkdp/bat"
+license=('Apache-2.0')
+depends=('gcc-libs')
+makedepends=('cargo')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/sharkdp/bat/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  cargo build --release --locked --offline
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/bat "$pkgdir/usr/bin/bat"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
