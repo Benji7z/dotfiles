@@ -1,0 +1,21 @@
+{
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "personality": "minimal",
+  "theme": "catppuccin",
+  "max_tokens": 16384,
+  "temperature": 0.3,
+  "top_p": null,
+  "no_confirm": true,
+  "disable_tools": false,
+  "keys": {
+    "gemini": "REDACTED",
+    "deepseek": "REDACTED",
+    "nvidia": "REDACTED"
+  },
+  "custom_providers": {},
+  "keybinds": {
+    "quit": "q",
+    "skip_tool": "s"
+  }
+}

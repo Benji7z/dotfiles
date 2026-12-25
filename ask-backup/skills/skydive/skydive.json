@@ -1,0 +1,86 @@
+{
+  "name": "skydive",
+  "description": "Autonomous computer-use skill implementing the SKYDIVE_SPEC.md framework. Enables observe-plan-act-verify loops for desktop, browser, filesystem, and terminal operations.",
+  "version": "1.0.0",
+  "spec": "SKYDIVE_SPEC.md",
+  "capabilities": {
+    "screenshot": {
+      "available": true,
+      "tool": "scripts/screenshot.sh",
+      "method": "ffmpeg x11grab",
+      "notes": "Captures full screen via X11. Output path returned on stdout."
+    },
+    "browser_automation": {
+      "available": true,
+      "tool": "scripts/browser.py",
+      "method": "Playwright + Firefox",
+      "commands": ["launch", "open_url", "click", "fill", "press", "text", "screenshot", "title", "url", "close"],
+      "notes": "Semantic DOM-based browser automation. Firefox must be installed."
+    },
+    "mouse_keyboard": {
+      "available": true,
+      "tool": "scripts/input.sh",
+      "method": "ydotool (ydotoold running)",
+      "commands": ["click", "type", "key", "move"],
+      "notes": "ydotool is functional. User is in input group; ydotoold daemon is running."
+    },
+    "filesystem": {
+      "available": true,
+      "tool": "native (read_file, write_file, edit_file, search_files, local_command)",
+      "notes": "Full filesystem access via native tools and terminal."
+    },
+    "terminal": {
+      "available": true,
+      "tool": "local_command",
+      "notes": "Direct shell execution on the local host."
+    },
+    "web_search": {
+      "available": true,
+      "tool": "web_search",
+      "notes": "Live web search for research and documentation."
+    },
+    "video_editing": {
+      "available": true,
+      "tool": "native (video_info, video_cut, video_concat, etc.)",
+      "notes": "Lossless video editing and analysis tools available."
+    },
+    "memory": {
+      "available": true,
+      "tool": "native (set_memory, get_memories, delete_memory)",
+      "notes": "Persistent memory across sessions."
+    },
+    "skill_management": {
+      "available": true,
+      "tool": "native (create_skill, load_skill, list_skills, delete_skill)",
+      "notes": "Create, load, and manage reusable skills."
+    },
+    "ssh": {
+      "available": true,
+      "tool": "ssh_command",
+      "notes": "Remote host execution only (not localhost)."
+    }
+  },
+  "unavailable": [
+    "window_management (no wmctrl/xdotool available)",
+    "wayland-native screenshot (spectacle requires KDE Plasma/KWin)"
+  ],
+  "alternatives": {
+    "window_management": "Use terminal-based tools (tmux, etc.) or browser automation instead of GUI window manipulation.",
+    "screenshot": "ffmpeg x11grab works on X11 (:0). For Wayland-only sessions, alternative needed."
+  },
+  "operating_principle": "observe-plan-act-verify loop per SKYDIVE_SPEC.md Section 3",
+  "development_priorities": [
+    "1. Tool discovery",
+    "2. Screenshot and visual perception",
+    "3. Mouse and keyboard control",
+    "4. Browser automation",
+    "5. Task planning",
+    "6. Execution and verification",
+    "7. Error recovery",
+    "8. Memory",
+    "9. Multi-application workflows",
+    "10. Advanced autonomy"
+  ],
+  "scripts_dir": "~/.config/ask/skills/skydive/scripts",
+  "usage": "Describe WHAT you want accomplished. The skill determines HOW using available tools, following the observe-plan-act-verify loop."
+}

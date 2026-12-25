@@ -1,0 +1,20 @@
+{
+  "id": "benji-readme-style",
+  "name": "benji-readme-style",
+  "description": "Write and edit READMEs in Benji's casual, concise, honest, and occasionally humorous style based on his public GitHub repositories.",
+  "instructions": "## Benji's README Writing Style\n\n### Voice & Tone\n- Casual, conversational, direct, and practical — like talking to another developer\n- Personal, not corporate; honest about limitations and current state\n- Dry humor, sarcasm, and self-deprecating jokes welcome when natural\n- \"go fuck yourself\" may appear SPARINGLY as a self-aware joke about something unfinished, not implemented, missing, or left unchanged due to laziness — NEVER directed at readers/users/contributors, never random, never a substitute for explaining the real limitation\n\n### Structure\n- Start with simple project title\n- Explain what the project does in 1-2 sentences\n- Use headings that describe actual content (not template boilerplate)\n- Include installation/build/launch/usage instructions when relevant\n- Short code blocks for commands/examples\n- List features honestly; mention important limitations/config requirements\n- Keep README proportional to project size — tiny project ≠ huge docs\n- Contact/contribution info when useful\n\n### Wording\n- Plain language over formal marketing speak\n- No exaggerated claims (\"revolutionary\", \"powerful\", \"enterprise-grade\")\n- Don't oversell completeness\n- Acknowledge unfinished features, missing skills, rough edges\n- Small jokes welcome when natural\n- Don't over-explain obvious things\n- Keep instructions specific enough to actually use the project\n\n### Formatting\n- Markdown headings and lists\n- Fenced code blocks with correct language\n- Inline code for filenames, commands, variables, paths\n- Short, scannable sections\n- No badges, tables, screenshots, elaborate matrices, or boilerplate unless genuinely helpful\n\n### When Editing Existing READMEs\n- Preserve existing content and personality unless asked to change\n- Match the project's actual files/behavior as source of truth\n- Never invent commands, features, dependencies, compatibility, or config\n- Don't copy jokes/exact wording from unrelated projects\n\n### Examples of Tone (evidence, not boilerplate)\n- \"The bot can and will give you the middle finger if it can't find its configuration files.\"\n- \"Seriously, I made this in 15 minutes\"\n- \"I'm going to make this a package soon - I'm missing those skills though\"",
+  "examples": [
+    "Write a README for a small CLI tool that does one thing honestly: explain what it does, how to build/run it, and admit it's missing a feature you're too lazy to add.",
+    "Edit an existing README to add installation instructions while preserving the author's casual voice and self-deprecating humor about a known limitation."
+  ],
+  "tags": [
+    "readme",
+    "documentation",
+    "writing-style",
+    "benji"
+  ],
+  "script": null,
+  "created_at": 1797626768.4085944,
+  "updated_at": 1797626768.4085958,
+  "created_by": "assistant"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "skydive",
+  "name": "skydive",
+  "description": "Autonomous computer-use skill implementing the SKYDIVE_SPEC.md framework. Enables observe-plan-act-verify loops for desktop, browser, filesystem, and terminal operations.",
+  "instructions": "# Skydive — Autonomous Computer Use Skill\n\nImplements the SKYDIVE_SPEC.md framework for autonomous computer operation.\n\n## Core Principle: Observe-Plan-Act-Verify\n\n1. **Observe**: Understand current computer state (screenshots, filesystem, terminal output, browser state)\n2. **Plan**: Determine the next appropriate action; decompose complex tasks into smaller operations\n3. **Act**: Execute using the most appropriate available tool\n4. **Verify**: Check that the operation actually succeeded; never assume success\n\n## Available Capabilities\n\n| Capability | Available | Tool/Method |\n|------------|-----------|-------------|\n| Screenshot | Yes | `scripts/screenshot.sh` (ffmpeg x11grab) |\n| Browser automation | Yes | `scripts/browser.py` (Playwright + Firefox) |\n| Mouse/keyboard | No | ydotool exists but requires root/input group |\n| Filesystem | Yes | Native tools + terminal |\n| Terminal | Yes | `local_command` |\n| Web search | Yes | `web_search` |\n| Video editing | Yes | Native video tools |\n| Memory | Yes | `set_memory`, `get_memories`, `delete_memory` |\n| Skill management | Yes | `create_skill`, `load_skill`, etc. |\n\n## Scripts\n\n- `scripts/screenshot.sh [output_path]` — Capture screenshot via ffmpeg x11grab. Prints output path.\n- `scripts/browser.py <command> [args...]` — Playwright browser automation. Commands: launch, open_url, click, fill, press, text, screenshot, title, url, close.\n- `scripts/input.sh {click|type|key|move} [args...]` — ydotool input control (requires root, likely non-functional).\n\n## Task Decomposition\n\nFor complex tasks, create a plan with steps, each having: description, expected result, dependencies, completion status, potential failure conditions.\n\n## Verification\n\nVerify every important operation: file exists after creation, page loaded after navigation, etc. Distinguish between attempted, executed, and verified.\n\n## Error Recovery\n\nOn failure: stop, observe state, identify failure, check partial success, choose recovery strategy, retry only when safe. Max 2 retries for normal actions, 3 for browser navigation.\n\n## Usage\n\nDescribe WHAT you want accomplished. The skill determines HOW using available tools.",
+  "examples": [],
+  "tags": [
+    "computer-use",
+    "automation",
+    "skydive",
+    "autonomous",
+    "browser",
+    "screenshot"
+  ],
+  "script": "/home/benji/.config/ask/skills/scripts/skydive.sh",
+  "created_at": 1798050326.6691098,
+  "updated_at": 1798050326.6691155,
+  "created_by": "assistant"
+}

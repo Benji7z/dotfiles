@@ -1,0 +1,14 @@
+{
+  "id": "video-editing",
+  "name": "High-Speed Lossless Video Editing",
+  "description": "High-performance video editing workflows using hardware acceleration (NVENC) and instant lossless stream copy.",
+  "instructions": "When performing video editing tasks, prioritize SPEED and ZERO QUALITY LOSS:\n1. ALWAYS inspect the video first with `video_info` to verify duration, resolution, codecs, and streams.\n2. LOSSLESS STREAM COPY FIRST: Whenever trimming or cutting (`video_cut`) or concatenating (`video_concat`), use `lossless=True` (the default). It executes in milliseconds, uses 0% CPU/GPU, and guarantees 100% bit-for-bit identical visual and audio quality with no compression artifacts.\n3. SILENCE REMOVAL & AUTOMATED JUMP CUTS: To clean up talking head videos, recordings, or tutorials:\n   - Run `video_silence_detect(input_path)` to identify pauses and dead air.\n   - Review the generated `speech_segments` intervals.\n   - Cut out the active segments using `video_cut` and stitch them seamlessly using `video_concat`.\n4. AUDIO MANIPULATION: Use `video_lossless_audio` to extract audio (`action='extract'`), mute/strip audio (`action='strip'`), replace audio (`action='replace'`), or normalize broadcast loudness (`action='normalize'`) without touching the video stream.\n5. SPEED ADJUSTMENT: Use `video_speed` to speed up videos (e.g. 1.25x - 2.0x) while preserving natural audio pitch and using NVIDIA NVENC GPU acceleration.\n6. VISUAL + EDITING PIPELINE: Combine `watch_video` to visually locate scenes, intros, or error messages with timestamps, then invoke `video_cut` to snip the exact moments requested.\n7. WEB OPTIMIZATION: Use `video_optimize` with faststart for videos meant for Discord, web embedding, or fast streaming.",
+  "examples": [
+    "Trim intro: video_cut(input_path='raw.mp4', output_path='clean.mp4', start_time='00:00:15', lossless=True)",
+    "Join clips: video_concat(input_paths=['part1.mp4', 'part2.mp4'], output_path='final.mp4', lossless=True)",
+    "Remove dead air: video_silence_detect(input_path='podcast.mp4', noise_db=-30)",
+    "Replace music: video_lossless_audio(input_path='vid.mp4', action='replace', output_path='with_bgm.mp4', audio_path='bgm.mp3')",
+    "2x Speed: video_speed(input_path='walkthrough.mp4', output_path='fast.mp4', speed_factor=2.0)"
+  ],
+  "tags": ["video", "ffmpeg", "editing", "lossless", "nvenc", "jumpcut"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "c-makefile-linker-fix",
+  "name": "c-makefile-linker-fix",
+  "description": "Fix missing source files in Makefile and clean up #endif comment warnings in C header files.",
+  "instructions": "1. Check Makefile SRC list for missing implementation files (.c).\n2. Remove any trailing tokens in #endif directives in headers.",
+  "examples": [
+    "make"
+  ],
+  "tags": [],
+  "script": null,
+  "created_at": 1797715740.5083117,
+  "updated_at": 1797715740.508317,
+  "created_by": "assistant"
+}
